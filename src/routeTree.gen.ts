@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TermitesRouteImport } from './routes/termites'
 import { Route as ServicesRouteImport } from './routes/services'
+import { Route as QuoteRouteImport } from './routes/quote'
 import { Route as PestsRouteImport } from './routes/pests'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CommercialRouteImport } from './routes/commercial'
@@ -25,6 +26,11 @@ const TermitesRoute = TermitesRouteImport.update({
 const ServicesRoute = ServicesRouteImport.update({
   id: '/services',
   path: '/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QuoteRoute = QuoteRouteImport.update({
+  id: '/quote',
+  path: '/quote',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PestsRoute = PestsRouteImport.update({
@@ -59,6 +65,7 @@ export interface FileRoutesByFullPath {
   '/commercial': typeof CommercialRoute
   '/contact': typeof ContactRoute
   '/pests': typeof PestsRoute
+  '/quote': typeof QuoteRoute
   '/services': typeof ServicesRoute
   '/termites': typeof TermitesRoute
 }
@@ -68,6 +75,7 @@ export interface FileRoutesByTo {
   '/commercial': typeof CommercialRoute
   '/contact': typeof ContactRoute
   '/pests': typeof PestsRoute
+  '/quote': typeof QuoteRoute
   '/services': typeof ServicesRoute
   '/termites': typeof TermitesRoute
 }
@@ -78,6 +86,7 @@ export interface FileRoutesById {
   '/commercial': typeof CommercialRoute
   '/contact': typeof ContactRoute
   '/pests': typeof PestsRoute
+  '/quote': typeof QuoteRoute
   '/services': typeof ServicesRoute
   '/termites': typeof TermitesRoute
 }
@@ -89,6 +98,7 @@ export interface FileRouteTypes {
     | '/commercial'
     | '/contact'
     | '/pests'
+    | '/quote'
     | '/services'
     | '/termites'
   fileRoutesByTo: FileRoutesByTo
@@ -98,6 +108,7 @@ export interface FileRouteTypes {
     | '/commercial'
     | '/contact'
     | '/pests'
+    | '/quote'
     | '/services'
     | '/termites'
   id:
@@ -107,6 +118,7 @@ export interface FileRouteTypes {
     | '/commercial'
     | '/contact'
     | '/pests'
+    | '/quote'
     | '/services'
     | '/termites'
   fileRoutesById: FileRoutesById
@@ -117,6 +129,7 @@ export interface RootRouteChildren {
   CommercialRoute: typeof CommercialRoute
   ContactRoute: typeof ContactRoute
   PestsRoute: typeof PestsRoute
+  QuoteRoute: typeof QuoteRoute
   ServicesRoute: typeof ServicesRoute
   TermitesRoute: typeof TermitesRoute
 }
@@ -135,6 +148,13 @@ declare module '@tanstack/react-router' {
       path: '/services'
       fullPath: '/services'
       preLoaderRoute: typeof ServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/quote': {
+      id: '/quote'
+      path: '/quote'
+      fullPath: '/quote'
+      preLoaderRoute: typeof QuoteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/pests': {
@@ -181,6 +201,7 @@ const rootRouteChildren: RootRouteChildren = {
   CommercialRoute: CommercialRoute,
   ContactRoute: ContactRoute,
   PestsRoute: PestsRoute,
+  QuoteRoute: QuoteRoute,
   ServicesRoute: ServicesRoute,
   TermitesRoute: TermitesRoute,
 }
