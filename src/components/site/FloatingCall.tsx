@@ -18,7 +18,7 @@ export function FloatingCall() {
       }`}
     >
       <a
-        href="/contact"
+        href="/quote"
         aria-label="Get free quote"
         className="hidden sm:inline-flex items-center gap-2 rounded-full bg-ink text-white px-5 py-3 font-bold shadow-2xl hover:brightness-125 transition"
       >
