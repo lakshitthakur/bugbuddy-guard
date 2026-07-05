@@ -9,15 +9,25 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as TestimonialsRouteImport } from './routes/testimonials'
 import { Route as TermitesRouteImport } from './routes/termites'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as QuoteRouteImport } from './routes/quote'
+import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PestsRouteImport } from './routes/pests'
+import { Route as GalleryRouteImport } from './routes/gallery'
+import { Route as EmergencyRouteImport } from './routes/emergency'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CommercialRouteImport } from './routes/commercial'
+import { Route as BookRouteImport } from './routes/book'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 
+const TestimonialsRoute = TestimonialsRouteImport.update({
+  id: '/testimonials',
+  path: '/testimonials',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TermitesRoute = TermitesRouteImport.update({
   id: '/termites',
   path: '/termites',
@@ -33,9 +43,24 @@ const QuoteRoute = QuoteRouteImport.update({
   path: '/quote',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PricingRoute = PricingRouteImport.update({
+  id: '/pricing',
+  path: '/pricing',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PestsRoute = PestsRouteImport.update({
   id: '/pests',
   path: '/pests',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GalleryRoute = GalleryRouteImport.update({
+  id: '/gallery',
+  path: '/gallery',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EmergencyRoute = EmergencyRouteImport.update({
+  id: '/emergency',
+  path: '/emergency',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -46,6 +71,11 @@ const ContactRoute = ContactRouteImport.update({
 const CommercialRoute = CommercialRouteImport.update({
   id: '/commercial',
   path: '/commercial',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BookRoute = BookRouteImport.update({
+  id: '/book',
+  path: '/book',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -62,80 +92,122 @@ const IndexRoute = IndexRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/book': typeof BookRoute
   '/commercial': typeof CommercialRoute
   '/contact': typeof ContactRoute
+  '/emergency': typeof EmergencyRoute
+  '/gallery': typeof GalleryRoute
   '/pests': typeof PestsRoute
+  '/pricing': typeof PricingRoute
   '/quote': typeof QuoteRoute
   '/services': typeof ServicesRoute
   '/termites': typeof TermitesRoute
+  '/testimonials': typeof TestimonialsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/book': typeof BookRoute
   '/commercial': typeof CommercialRoute
   '/contact': typeof ContactRoute
+  '/emergency': typeof EmergencyRoute
+  '/gallery': typeof GalleryRoute
   '/pests': typeof PestsRoute
+  '/pricing': typeof PricingRoute
   '/quote': typeof QuoteRoute
   '/services': typeof ServicesRoute
   '/termites': typeof TermitesRoute
+  '/testimonials': typeof TestimonialsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/book': typeof BookRoute
   '/commercial': typeof CommercialRoute
   '/contact': typeof ContactRoute
+  '/emergency': typeof EmergencyRoute
+  '/gallery': typeof GalleryRoute
   '/pests': typeof PestsRoute
+  '/pricing': typeof PricingRoute
   '/quote': typeof QuoteRoute
   '/services': typeof ServicesRoute
   '/termites': typeof TermitesRoute
+  '/testimonials': typeof TestimonialsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/about'
+    | '/book'
     | '/commercial'
     | '/contact'
+    | '/emergency'
+    | '/gallery'
     | '/pests'
+    | '/pricing'
     | '/quote'
     | '/services'
     | '/termites'
+    | '/testimonials'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
+    | '/book'
     | '/commercial'
     | '/contact'
+    | '/emergency'
+    | '/gallery'
     | '/pests'
+    | '/pricing'
     | '/quote'
     | '/services'
     | '/termites'
+    | '/testimonials'
   id:
     | '__root__'
     | '/'
     | '/about'
+    | '/book'
     | '/commercial'
     | '/contact'
+    | '/emergency'
+    | '/gallery'
     | '/pests'
+    | '/pricing'
     | '/quote'
     | '/services'
     | '/termites'
+    | '/testimonials'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  BookRoute: typeof BookRoute
   CommercialRoute: typeof CommercialRoute
   ContactRoute: typeof ContactRoute
+  EmergencyRoute: typeof EmergencyRoute
+  GalleryRoute: typeof GalleryRoute
   PestsRoute: typeof PestsRoute
+  PricingRoute: typeof PricingRoute
   QuoteRoute: typeof QuoteRoute
   ServicesRoute: typeof ServicesRoute
   TermitesRoute: typeof TermitesRoute
+  TestimonialsRoute: typeof TestimonialsRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/testimonials': {
+      id: '/testimonials'
+      path: '/testimonials'
+      fullPath: '/testimonials'
+      preLoaderRoute: typeof TestimonialsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/termites': {
       id: '/termites'
       path: '/termites'
@@ -157,11 +229,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof QuoteRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/pricing': {
+      id: '/pricing'
+      path: '/pricing'
+      fullPath: '/pricing'
+      preLoaderRoute: typeof PricingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/pests': {
       id: '/pests'
       path: '/pests'
       fullPath: '/pests'
       preLoaderRoute: typeof PestsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gallery': {
+      id: '/gallery'
+      path: '/gallery'
+      fullPath: '/gallery'
+      preLoaderRoute: typeof GalleryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/emergency': {
+      id: '/emergency'
+      path: '/emergency'
+      fullPath: '/emergency'
+      preLoaderRoute: typeof EmergencyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -176,6 +269,13 @@ declare module '@tanstack/react-router' {
       path: '/commercial'
       fullPath: '/commercial'
       preLoaderRoute: typeof CommercialRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/book': {
+      id: '/book'
+      path: '/book'
+      fullPath: '/book'
+      preLoaderRoute: typeof BookRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -198,12 +298,17 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  BookRoute: BookRoute,
   CommercialRoute: CommercialRoute,
   ContactRoute: ContactRoute,
+  EmergencyRoute: EmergencyRoute,
+  GalleryRoute: GalleryRoute,
   PestsRoute: PestsRoute,
+  PricingRoute: PricingRoute,
   QuoteRoute: QuoteRoute,
   ServicesRoute: ServicesRoute,
   TermitesRoute: TermitesRoute,
+  TestimonialsRoute: TestimonialsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
