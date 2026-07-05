@@ -32,7 +32,7 @@ export function Header() {
       {/* Persistent Quote / Call bar (mobile-first, like screenshot) */}
       <div className="sm:hidden bg-brand/5 border-b border-brand/20">
         <div className="mx-auto max-w-7xl px-3 py-2 flex items-center gap-2">
-          <Link to="/contact" className="flex-1 inline-flex items-center justify-center gap-2 rounded-md bg-emerald-600 text-white px-3 py-2 text-xs font-bold shadow hover:brightness-110 transition">
+          <Link to="/quote" className="flex-1 inline-flex items-center justify-center gap-2 rounded-md bg-emerald-600 text-white px-3 py-2 text-xs font-bold shadow hover:brightness-110 transition">
             <MessageSquare className="h-4 w-4" /> GET FREE QUOTE
           </Link>
           <a href={PHONE_HREF} className="flex-1 inline-flex items-center justify-center gap-2 rounded-md bg-brand text-white px-3 py-2 text-xs font-bold shadow-brand hover:brightness-110 transition">
