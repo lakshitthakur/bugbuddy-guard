@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { Phone, Menu, X, Star, Mail, ChevronRight } from "lucide-react";
+import { Phone, Menu, X, Star, Mail, ChevronRight, MessageSquare } from "lucide-react";
 import { Logo } from "./Logo";
 import { NAV, PHONE, PHONE_HREF, EMAIL } from "./constants";
 
