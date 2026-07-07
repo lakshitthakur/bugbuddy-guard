@@ -7,7 +7,7 @@ import { NAV, PHONE, PHONE_HREF, EMAIL } from "./constants";
 export function Header() {
   const [open, setOpen] = useState(false);
   return (
-    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-border shadow-sm">
+    <header className={`${open ? "relative" : "sticky top-0"} z-50 bg-white/95 backdrop-blur border-b border-border shadow-sm`}>
       {/* Compact top utility bar */}
       <div className="bg-ink text-white text-[11px] sm:text-xs">
         <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8 h-8 flex items-center justify-between gap-3">
