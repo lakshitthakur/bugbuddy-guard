@@ -37,28 +37,34 @@ export function Header() {
       </div>
 
       {/* Main navbar — logo + phone + single MENU button (like Flick) */}
-      <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
         <Logo />
-        <a
-          href={PHONE_HREF}
-          className="hidden sm:inline-flex items-center gap-2 text-ink font-extrabold text-lg hover:text-brand transition"
-        >
-          <span className="grid place-items-center h-9 w-9 rounded-full bg-brand/10 text-brand">
-            <Phone className="h-4 w-4" />
-          </span>
-          <span className="hidden md:inline">CALL US NOW</span>
-          <span>{PHONE}</span>
-        </a>
-        <button
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-          className="inline-flex items-center gap-2 rounded-md border border-border bg-white px-4 py-2.5 text-sm font-bold text-ink hover:bg-secondary transition shrink-0"
-          onClick={() => setOpen((v) => !v)}
-        >
-          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          <span className="uppercase tracking-wide">Menu</span>
-        </button>
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <a
+            href={PHONE_HREF}
+            className="inline-flex items-center gap-2 rounded-full bg-brand text-white px-3 sm:px-5 py-2.5 sm:py-3 text-sm sm:text-base font-bold shadow-brand hover:brightness-110 transition whitespace-nowrap"
+          >
+            <Phone className="h-4 w-4 sm:h-5 sm:w-5" />
+            <span>{PHONE}</span>
+          </a>
+          <Link
+            to="/quote"
+            className="inline-flex items-center gap-2 rounded-full bg-emerald-600 text-white px-3 sm:px-5 py-2.5 sm:py-3 text-sm sm:text-base font-bold hover:brightness-110 transition whitespace-nowrap"
+          >
+            <MessageSquare className="h-4 w-4 sm:h-5 sm:w-5" />
+            <span>Quote</span>
+          </Link>
+          <button
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            className="inline-flex items-center justify-center h-11 w-11 sm:h-12 sm:w-12 rounded-md hover:bg-secondary transition shrink-0"
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? <X className="h-6 w-6" /> : <Menu className="h-7 w-7" />}
+          </button>
+        </div>
       </div>
+
 
       {/* Full-width dropdown panel that expands the same page */}
       {open && (
