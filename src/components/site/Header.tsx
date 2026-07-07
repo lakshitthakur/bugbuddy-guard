@@ -36,14 +36,14 @@ export function Header() {
       </div>
 
       {/* Main navbar — compact height */}
-      <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
         <Logo />
-        <nav className="hidden lg:flex items-center gap-6 text-sm font-semibold text-ink">
-          {NAV.map((n) => (
+        <nav className="hidden xl:flex items-center gap-5 text-sm font-semibold text-ink">
+          {NAV.filter((n) => !["/quote", "/contact"].includes(n.to)).map((n) => (
             <Link
               key={n.to}
               to={n.to}
-              className="hover:text-brand transition"
+              className="hover:text-brand transition whitespace-nowrap"
               activeProps={{ className: "text-brand" }}
               activeOptions={{ exact: n.to === "/" }}
             >
@@ -51,22 +51,22 @@ export function Header() {
             </Link>
           ))}
         </nav>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 shrink-0">
           <a
             href={PHONE_HREF}
-            className="hidden sm:inline-flex items-center gap-2 rounded-full bg-brand text-brand-foreground px-4 py-2 text-sm font-bold shadow-brand hover:brightness-110 transition"
+            className="hidden md:inline-flex items-center gap-2 rounded-full bg-brand text-brand-foreground px-4 py-2 text-sm font-bold shadow-brand hover:brightness-110 transition whitespace-nowrap"
           >
             <Phone className="h-4 w-4" /> {PHONE}
           </a>
           <Link
             to="/quote"
-            className="hidden sm:inline-flex items-center gap-2 rounded-full bg-emerald-600 text-white px-4 py-2 text-sm font-bold hover:brightness-110 transition"
+            className="hidden sm:inline-flex items-center gap-2 rounded-full bg-emerald-600 text-white px-4 py-2 text-sm font-bold hover:brightness-110 transition whitespace-nowrap"
           >
             <MessageSquare className="h-4 w-4" /> Quote
           </Link>
           <button
             aria-label="Toggle menu"
-            className="lg:hidden p-2 rounded-md hover:bg-secondary"
+            className="xl:hidden p-2 rounded-md hover:bg-secondary"
             onClick={() => setOpen((v) => !v)}
           >
             {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
@@ -74,7 +74,7 @@ export function Header() {
         </div>
       </div>
       {open && (
-        <div className="lg:hidden border-t border-border bg-white">
+        <div className="xl:hidden border-t border-border bg-white">
           <nav className="mx-auto max-w-7xl px-4 py-3 flex flex-col gap-1">
             {NAV.map((n) => (
               <Link
