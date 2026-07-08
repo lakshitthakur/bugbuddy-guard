@@ -37,30 +37,34 @@ export function Header() {
       </div>
 
       {/* Main navbar — logo + phone + single MENU button (like Flick) */}
-      <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
-        <Logo />
-        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+      <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-3">
+        <div className="min-w-0 flex-1 overflow-hidden">
+          <Logo />
+        </div>
+        <div className="flex items-center gap-1.5 sm:gap-2 md:gap-3 shrink-0">
           <a
             href={PHONE_HREF}
-            className="inline-flex items-center gap-2 rounded-full bg-brand text-white px-3 sm:px-5 py-2.5 sm:py-3 text-sm sm:text-base font-bold shadow-brand hover:brightness-110 transition whitespace-nowrap"
+            aria-label={`Call ${PHONE}`}
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-brand text-white h-10 w-10 sm:h-auto sm:w-auto sm:px-4 md:px-5 sm:py-2.5 md:py-3 text-sm md:text-base font-bold shadow-brand hover:brightness-110 transition whitespace-nowrap"
           >
             <Phone className="h-4 w-4 sm:h-5 sm:w-5" />
-            <span>{PHONE}</span>
+            <span className="hidden sm:inline">{PHONE}</span>
           </a>
           <Link
             to="/quote"
-            className="inline-flex items-center gap-2 rounded-full bg-emerald-600 text-white px-3 sm:px-5 py-2.5 sm:py-3 text-sm sm:text-base font-bold hover:brightness-110 transition whitespace-nowrap"
+            aria-label="Get a free quote"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-emerald-600 text-white h-10 w-10 sm:h-auto sm:w-auto sm:px-4 md:px-5 sm:py-2.5 md:py-3 text-sm md:text-base font-bold hover:brightness-110 transition whitespace-nowrap"
           >
             <MessageSquare className="h-4 w-4 sm:h-5 sm:w-5" />
-            <span>Quote</span>
+            <span className="hidden sm:inline">Quote</span>
           </Link>
           <button
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
-            className="inline-flex items-center justify-center h-11 w-11 sm:h-12 sm:w-12 rounded-md hover:bg-secondary transition shrink-0"
+            className="inline-flex items-center justify-center h-10 w-10 sm:h-12 sm:w-12 rounded-md hover:bg-secondary transition shrink-0"
             onClick={() => setOpen((v) => !v)}
           >
-            {open ? <X className="h-6 w-6" /> : <Menu className="h-7 w-7" />}
+            {open ? <X className="h-5 w-5 sm:h-6 sm:w-6" /> : <Menu className="h-6 w-6 sm:h-7 sm:w-7" />}
           </button>
         </div>
       </div>
