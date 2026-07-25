@@ -41,6 +41,24 @@ function esc(s: string) {
   );
 }
 
+function normalizeResendFrom(value?: string) {
+  const fallback = "onboarding@resend.dev";
+  if (!value) return fallback;
+
+  const trimmed = value
+    .trim()
+    .replace(/^QUOTE_FROM_EMAIL\s*=\s*/i, "")
+    .replace(/^mailto:/i, "")
+    .replace(/^['"]|['"]$/g, "")
+    .trim();
+
+  const angleMatch = trimmed.match(/<\s*([^\s@<>]+@[^\s@<>]+\.[^\s@<>]+)\s*>/);
+  const directMatch = trimmed.match(/\b[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+\b/);
+  const email = angleMatch?.[1] ?? directMatch?.[0] ?? fallback;
+
+  return email.toLowerCase();
+}
+
 function buildBusinessHtml(d: QuoteInput) {
   const rows: [string, string][] = [
     ["Name", d.name],
@@ -133,13 +151,7 @@ export const submitQuote = createServerFn({ method: "POST" })
     }
 
     const apiKey = process.env.RESEND_API_KEY;
-    const DEFAULT_FROM = "TermiTrack <onboarding@resend.dev>";
-    const configuredFrom = process.env.QUOTE_FROM_EMAIL?.trim();
-    const fromValid =
-      !!configuredFrom &&
-      (/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(configuredFrom) ||
-        /^.+<[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+>$/.test(configuredFrom));
-    const from = fromValid ? configuredFrom! : DEFAULT_FROM;
+    const from = normalizeResendFrom(process.env.QUOTE_FROM_EMAIL);
     if (!apiKey) throw new Error("Email service not configured.");
 
     // 1) Business notification (reply-to = customer)
