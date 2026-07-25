@@ -133,7 +133,13 @@ export const submitQuote = createServerFn({ method: "POST" })
     }
 
     const apiKey = process.env.RESEND_API_KEY;
-    const from = process.env.QUOTE_FROM_EMAIL || "TermiTrack <onboarding@resend.dev>";
+    const DEFAULT_FROM = "TermiTrack <onboarding@resend.dev>";
+    const configuredFrom = process.env.QUOTE_FROM_EMAIL?.trim();
+    const fromValid =
+      !!configuredFrom &&
+      (/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(configuredFrom) ||
+        /^.+<[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+>$/.test(configuredFrom));
+    const from = fromValid ? configuredFrom! : DEFAULT_FROM;
     if (!apiKey) throw new Error("Email service not configured.");
 
     // 1) Business notification (reply-to = customer)
