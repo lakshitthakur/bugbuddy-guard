@@ -1,12 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { CheckCircle2, Shield, Clock, BadgeCheck, ArrowRight, Phone } from "lucide-react";
+import { useServerFn } from "@tanstack/react-start";
+import { CheckCircle2, Shield, Clock, BadgeCheck, ArrowRight, Phone, Loader2 } from "lucide-react";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { PageHero } from "@/components/site/PageHero";
 import { CtaBand } from "@/components/site/CtaBand";
 import inspectionImg from "@/assets/inspection.jpg";
-import { EMAIL, PHONE, PHONE_HREF } from "@/components/site/constants";
+import { PHONE, PHONE_HREF } from "@/components/site/constants";
+import { submitQuote } from "@/lib/quote.functions";
 
 export const Route = createFileRoute("/quote")({
   head: () => ({
@@ -36,6 +38,9 @@ const perks = [
 
 function QuotePage() {
   const [sent, setSent] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const submit = useServerFn(submitQuote);
 
   return (
     <div className="bg-background text-foreground">
@@ -78,9 +83,9 @@ function QuotePage() {
                     <div className="mx-auto h-14 w-14 rounded-full bg-brand/10 grid place-items-center text-brand">
                       <CheckCircle2 className="h-7 w-7" />
                     </div>
-                    <h2 className="mt-5 font-display text-3xl uppercase text-ink">Quote request sent</h2>
+                    <h2 className="mt-5 font-display text-3xl uppercase text-ink">Thank you!</h2>
                     <p className="mt-3 text-muted-foreground">
-                      Thanks — we've received your details. A TermiTrack specialist will contact you within 1 business hour.
+                      Your quote request has been submitted successfully. Our team will contact you within 1 business hour.
                     </p>
                     <a href={PHONE_HREF} className="mt-6 inline-flex items-center gap-2 rounded-md bg-brand text-white px-6 py-3 font-bold shadow-brand">
                       <Phone className="h-4 w-4" /> Or call {PHONE}
@@ -92,16 +97,55 @@ function QuotePage() {
                     <h2 className="mt-2 font-display text-3xl md:text-4xl uppercase text-ink">Tell us about your property.</h2>
                     <form
                       className="mt-8 grid gap-5"
-                      onSubmit={(e) => {
+                      onSubmit={async (e) => {
                         e.preventDefault();
-                        const d = new FormData(e.currentTarget);
-                        const body = Array.from(d.entries())
-                          .map(([k, v]) => `${k}: ${v}`)
-                          .join("%0D%0A");
-                        window.location.href = `mailto:${EMAIL}?subject=Free Quote Request&body=${body}`;
-                        setSent(true);
+                        if (submitting) return;
+                        setError(null);
+                        const form = e.currentTarget;
+                        const fd = new FormData(form);
+                        const payload = {
+                          name: String(fd.get("name") || "").trim(),
+                          phone: String(fd.get("phone") || "").trim(),
+                          email: String(fd.get("email") || "").trim(),
+                          suburb: String(fd.get("suburb") || "").trim(),
+                          property_type: String(fd.get("property_type") || ""),
+                          services: fd.getAll("service").map(String),
+                          bedrooms: String(fd.get("bedrooms") || ""),
+                          urgency: String(fd.get("urgency") || ""),
+                          notes: String(fd.get("notes") || ""),
+                          website: String(fd.get("website") || ""),
+                        };
+                        if (!payload.name || !payload.phone || !payload.email || !payload.suburb) {
+                          setError("Please fill in all required fields.");
+                          return;
+                        }
+                        setSubmitting(true);
+                        try {
+                          await submit({ data: payload });
+                          form.reset();
+                          setSent(true);
+                        } catch (err) {
+                          console.error(err);
+                          setError(
+                            "Something went wrong while submitting your request. Please try again or call " +
+                              PHONE +
+                              ".",
+                          );
+                        } finally {
+                          setSubmitting(false);
+                        }
                       }}
                     >
+                      {/* Honeypot */}
+                      <input
+                        type="text"
+                        name="website"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        aria-hidden="true"
+                        className="hidden"
+                      />
+
                       <div className="grid md:grid-cols-2 gap-5">
                         <Field name="name" label="Full name" required />
                         <Field name="phone" label="Phone" type="tel" required />
@@ -156,11 +200,29 @@ function QuotePage() {
                         <span>I agree to be contacted about my request. TermiTrack will never share my details.</span>
                       </label>
 
+                      {error && (
+                        <div
+                          role="alert"
+                          className="rounded-md border border-brand/30 bg-brand/5 px-4 py-3 text-sm text-brand"
+                        >
+                          {error}
+                        </div>
+                      )}
+
                       <button
                         type="submit"
-                        className="mt-2 inline-flex items-center justify-center gap-2 rounded-md bg-brand px-6 py-4 font-bold text-white shadow-brand hover:brightness-110 transition"
+                        disabled={submitting}
+                        className="mt-2 inline-flex items-center justify-center gap-2 rounded-md bg-brand px-6 py-4 font-bold text-white shadow-brand hover:brightness-110 transition disabled:opacity-60 disabled:cursor-not-allowed"
                       >
-                        Send my free quote request <ArrowRight className="h-4 w-4" />
+                        {submitting ? (
+                          <>
+                            <Loader2 className="h-4 w-4 animate-spin" /> Sending…
+                          </>
+                        ) : (
+                          <>
+                            Send my free quote request <ArrowRight className="h-4 w-4" />
+                          </>
+                        )}
                       </button>
                       <p className="text-xs text-muted-foreground">
                         Prefer to talk? Call <a href={PHONE_HREF} className="text-brand font-semibold">{PHONE}</a> — Mon–Sat, 7am–7pm.
