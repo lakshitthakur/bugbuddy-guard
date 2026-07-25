@@ -8,7 +8,7 @@ import { PageHero } from "@/components/site/PageHero";
 import { CtaBand } from "@/components/site/CtaBand";
 import inspectionImg from "@/assets/inspection.jpg";
 import { PHONE, PHONE_HREF } from "@/components/site/constants";
-import { submitQuote } from "@/lib/quote.functions";
+import { submitQuoteRequest } from "@/lib/quote.functions";
 
 export const Route = createFileRoute("/quote")({
   head: () => ({
@@ -40,7 +40,7 @@ function QuotePage() {
   const [sent, setSent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const submit = useServerFn(submitQuote);
+  const submit = useServerFn(submitQuoteRequest);
 
   return (
     <div className="bg-background text-foreground">
