@@ -1,5 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { type FormEvent, useRef, useState } from "react";
+import { createFileRoute, useSearch } from "@tanstack/react-router";
+import { type FormEvent, useEffect, useRef, useState } from "react";
 import { CheckCircle2, Shield, Clock, BadgeCheck, ArrowRight, Phone, Loader2 } from "lucide-react";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
@@ -9,6 +9,10 @@ import inspectionImg from "@/assets/inspection.jpg";
 import { PHONE, PHONE_HREF } from "@/components/site/constants";
 
 export const Route = createFileRoute("/quote")({
+  validateSearch: (search: Record<string, unknown>) => ({
+    submitted: search.submitted === "1",
+    error: search.error === "1",
+  }),
   head: () => ({
     meta: [
       { title: "Get a Free Quote | TermiTrack Pest & Termite Melbourne" },
@@ -35,10 +39,23 @@ const perks = [
 ];
 
 function QuotePage() {
+  const search = useSearch({ from: "/quote" });
   const formRef = useRef<HTMLFormElement>(null);
-  const [sent, setSent] = useState(false);
+  const [sent, setSent] = useState(search.submitted);
   const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(
+    search.error ? "Something went wrong while submitting your request. Please try again or call " + PHONE + "." : null,
+  );
+
+  useEffect(() => {
+    if (search.submitted) {
+      setSent(true);
+      setError(null);
+    }
+    if (search.error) {
+      setError("Something went wrong while submitting your request. Please try again or call " + PHONE + ".");
+    }
+  }, [search.error, search.submitted]);
 
   async function sendQuoteRequest(form: HTMLFormElement) {
     if (submitting) return;
@@ -226,13 +243,8 @@ function QuotePage() {
                       )}
 
                       <button
-                        type="button"
+                        type="submit"
                         disabled={submitting}
-                        onClick={() => {
-                          const form = formRef.current;
-                          if (!form) return;
-                          void sendQuoteRequest(form);
-                        }}
                         className="mt-2 inline-flex items-center justify-center gap-2 rounded-md bg-brand px-6 py-4 font-bold text-white shadow-brand hover:brightness-110 transition disabled:opacity-60 disabled:cursor-not-allowed"
                       >
                         {submitting ? (
