@@ -10,8 +10,7 @@ import { PHONE, PHONE_HREF } from "@/components/site/constants";
 
 export const Route = createFileRoute("/quote")({
   validateSearch: (search: Record<string, unknown>) => ({
-    submitted: search.submitted === "1",
-    error: search.error === "1",
+    quoteStatus: search.quoteStatus === "submitted" || search.quoteStatus === "error" ? search.quoteStatus : undefined,
   }),
   head: () => ({
     meta: [
@@ -41,21 +40,23 @@ const perks = [
 function QuotePage() {
   const search = useSearch({ from: "/quote" });
   const formRef = useRef<HTMLFormElement>(null);
-  const [sent, setSent] = useState(search.submitted);
+  const [sent, setSent] = useState(search.quoteStatus === "submitted");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(
-    search.error ? "Something went wrong while submitting your request. Please try again or call " + PHONE + "." : null,
+    search.quoteStatus === "error"
+      ? "Something went wrong while submitting your request. Please try again or call " + PHONE + "."
+      : null,
   );
 
   useEffect(() => {
-    if (search.submitted) {
+    if (search.quoteStatus === "submitted") {
       setSent(true);
       setError(null);
     }
-    if (search.error) {
+    if (search.quoteStatus === "error") {
       setError("Something went wrong while submitting your request. Please try again or call " + PHONE + ".");
     }
-  }, [search.error, search.submitted]);
+  }, [search.quoteStatus]);
 
   async function sendQuoteRequest(form: HTMLFormElement) {
     if (submitting) return;
