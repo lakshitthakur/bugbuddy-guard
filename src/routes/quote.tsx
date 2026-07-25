@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { type FormEvent, useRef, useState } from "react";
 import { CheckCircle2, Shield, Clock, BadgeCheck, ArrowRight, Phone, Loader2 } from "lucide-react";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
@@ -35,9 +35,62 @@ const perks = [
 ];
 
 function QuotePage() {
+  const formRef = useRef<HTMLFormElement>(null);
   const [sent, setSent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  async function sendQuoteRequest(form: HTMLFormElement) {
+    if (submitting) return;
+    setError(null);
+
+    if (!form.reportValidity()) return;
+
+    const fd = new FormData(form);
+    const payload = {
+      name: String(fd.get("name") || "").trim(),
+      phone: String(fd.get("phone") || "").trim(),
+      email: String(fd.get("email") || "").trim(),
+      suburb: String(fd.get("suburb") || "").trim(),
+      property_type: String(fd.get("property_type") || ""),
+      services: fd.getAll("service").map(String),
+      bedrooms: String(fd.get("bedrooms") || ""),
+      urgency: String(fd.get("urgency") || ""),
+      notes: String(fd.get("notes") || ""),
+      website: String(fd.get("website") || ""),
+    };
+
+    if (!payload.name || !payload.phone || !payload.email || !payload.suburb) {
+      setError("Please fill in all required fields.");
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const response = await fetch("/api/quote", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const result = (await response.json().catch(() => ({ ok: false }))) as { ok?: boolean; message?: string };
+      if (!response.ok || !result.ok) {
+        throw new Error(result.message || "Quote request failed");
+      }
+      form.reset();
+      setSent(true);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } catch (err) {
+      console.error(err);
+      setError("Something went wrong while submitting your request. Please try again or call " + PHONE + ".");
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  function handleQuoteSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    void sendQuoteRequest(e.currentTarget);
+  }
 
   return (
     <div className="bg-background text-foreground">
@@ -93,53 +146,11 @@ function QuotePage() {
                     <div className="text-xs font-bold tracking-[0.2em] text-brand uppercase">Request a quote</div>
                     <h2 className="mt-2 font-display text-3xl md:text-4xl uppercase text-ink">Tell us about your property.</h2>
                     <form
+                      ref={formRef}
                       className="mt-8 grid gap-5"
+                      action="/api/quote"
                       method="post"
-                      onSubmit={async (e) => {
-                        e.preventDefault();
-                        if (submitting) return;
-                        setError(null);
-                        const form = e.currentTarget;
-                        const fd = new FormData(form);
-                        const payload = {
-                          name: String(fd.get("name") || "").trim(),
-                          phone: String(fd.get("phone") || "").trim(),
-                          email: String(fd.get("email") || "").trim(),
-                          suburb: String(fd.get("suburb") || "").trim(),
-                          property_type: String(fd.get("property_type") || ""),
-                          services: fd.getAll("service").map(String),
-                          bedrooms: String(fd.get("bedrooms") || ""),
-                          urgency: String(fd.get("urgency") || ""),
-                          notes: String(fd.get("notes") || ""),
-                          website: String(fd.get("website") || ""),
-                        };
-                        if (!payload.name || !payload.phone || !payload.email || !payload.suburb) {
-                          setError("Please fill in all required fields.");
-                          return;
-                        }
-                        setSubmitting(true);
-                        try {
-                          const response = await fetch("/api/quote", {
-                            method: "POST",
-                            headers: { "Content-Type": "application/json", Accept: "application/json" },
-                            body: JSON.stringify(payload),
-                          });
-                          if (!response.ok) {
-                            throw new Error("Quote request failed");
-                          }
-                          form.reset();
-                          setSent(true);
-                        } catch (err) {
-                          console.error(err);
-                          setError(
-                            "Something went wrong while submitting your request. Please try again or call " +
-                              PHONE +
-                              ".",
-                          );
-                        } finally {
-                          setSubmitting(false);
-                        }
-                      }}
+                      onSubmit={handleQuoteSubmit}
                     >
                       {/* Honeypot */}
                       <input
@@ -215,8 +226,13 @@ function QuotePage() {
                       )}
 
                       <button
-                        type="submit"
+                        type="button"
                         disabled={submitting}
+                        onClick={() => {
+                          const form = formRef.current;
+                          if (!form) return;
+                          void sendQuoteRequest(form);
+                        }}
                         className="mt-2 inline-flex items-center justify-center gap-2 rounded-md bg-brand px-6 py-4 font-bold text-white shadow-brand hover:brightness-110 transition disabled:opacity-60 disabled:cursor-not-allowed"
                       >
                         {submitting ? (
