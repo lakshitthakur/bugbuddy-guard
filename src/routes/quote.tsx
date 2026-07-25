@@ -1,12 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { CheckCircle2, Shield, Clock, BadgeCheck, ArrowRight, Phone } from "lucide-react";
+import { useServerFn } from "@tanstack/react-start";
+import { CheckCircle2, Shield, Clock, BadgeCheck, ArrowRight, Phone, Loader2 } from "lucide-react";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { PageHero } from "@/components/site/PageHero";
 import { CtaBand } from "@/components/site/CtaBand";
 import inspectionImg from "@/assets/inspection.jpg";
-import { EMAIL, PHONE, PHONE_HREF } from "@/components/site/constants";
+import { PHONE, PHONE_HREF } from "@/components/site/constants";
+import { submitQuote } from "@/lib/quote.functions";
 
 export const Route = createFileRoute("/quote")({
   head: () => ({
