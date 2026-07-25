@@ -17,8 +17,8 @@ export const Route = createFileRoute("/")({
     meta: [
       { title: "TermiTrack | Termite & Pest Control Melbourne — Free Inspection" },
       { name: "description", content: "AS 3660.1 compliant termite treatments, inspections and pest control across Melbourne. Free inspection, competitive pricing, same-day service. Call 0433 360 099." },
-      { property: "og:title", content: "TermiTrack | 100% Pest & Termite Solution" },
-      { property: "og:description", content: "Protecting Melbourne homes & businesses from pests all year round." },
+      { property: "og:title", content: "TermiTrack | Termite & Pest Control Melbourne — Free Inspection" },
+      { property: "og:description", content: "AS 3660.1 compliant termite treatments, inspections and pest control across Melbourne. Free inspection, competitive pricing, same-day service. Call 0433 360 099." },
     ],
   }),
   component: Index,
