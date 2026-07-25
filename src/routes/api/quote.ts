@@ -19,11 +19,7 @@ type QuotePayload = {
 
 function quotePageUrl(request: Request, status: "submitted" | "error") {
   const url = new URL("/quote", request.url);
-  if (status === "submitted") {
-    url.searchParams.set("submitted", "1");
-  } else {
-    url.searchParams.set("error", "1");
-  }
+  url.searchParams.set("quoteStatus", status);
   return url.toString();
 }
 
