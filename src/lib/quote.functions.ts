@@ -35,12 +35,6 @@ function validEmail(e: string) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
 }
 
-function esc(s: string) {
-  return s.replace(/[&<>"']/g, (c) =>
-    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!),
-  );
-}
-
 function buildBusinessText(d: QuoteInput) {
   const rows: [string, string][] = [
     ["Name", d.name],
@@ -56,8 +50,8 @@ function buildBusinessText(d: QuoteInput) {
   return rows.map(([k, v]) => `${k}: ${v}`).join("\n");
 }
 
-export const submitQuote = createServerFn({ method: "POST" })
-  .inputValidator((data: QuoteInput) => data)
+export const submitQuoteRequest = createServerFn({ method: "POST" })
+  .validator((data: QuoteInput) => data)
   .handler(async ({ data }) => {
     // Honeypot — pretend success.
     if (data.website && data.website.trim() !== "") {
