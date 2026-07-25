@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { useServerFn } from "@tanstack/react-start";
 import { CheckCircle2, Shield, Clock, BadgeCheck, ArrowRight, Phone, Loader2 } from "lucide-react";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
@@ -8,7 +7,6 @@ import { PageHero } from "@/components/site/PageHero";
 import { CtaBand } from "@/components/site/CtaBand";
 import inspectionImg from "@/assets/inspection.jpg";
 import { PHONE, PHONE_HREF } from "@/components/site/constants";
-import { submitQuoteRequest } from "@/lib/quote.functions";
 
 export const Route = createFileRoute("/quote")({
   head: () => ({
@@ -40,7 +38,6 @@ function QuotePage() {
   const [sent, setSent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const submit = useServerFn(submitQuoteRequest);
 
   return (
     <div className="bg-background text-foreground">
@@ -97,6 +94,7 @@ function QuotePage() {
                     <h2 className="mt-2 font-display text-3xl md:text-4xl uppercase text-ink">Tell us about your property.</h2>
                     <form
                       className="mt-8 grid gap-5"
+                      method="post"
                       onSubmit={async (e) => {
                         e.preventDefault();
                         if (submitting) return;
@@ -121,7 +119,14 @@ function QuotePage() {
                         }
                         setSubmitting(true);
                         try {
-                          await submit({ data: payload });
+                          const response = await fetch("/api/quote", {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json", Accept: "application/json" },
+                            body: JSON.stringify(payload),
+                          });
+                          if (!response.ok) {
+                            throw new Error("Quote request failed");
+                          }
                           form.reset();
                           setSent(true);
                         } catch (err) {
